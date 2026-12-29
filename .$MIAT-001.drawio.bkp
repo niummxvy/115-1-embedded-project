@@ -1,4 +1,4 @@
-<mxfile host="Electron" pages="11">
+<mxfile host="Electron" pages="15">
   <diagram name="IDEF0 A-0" id="p2">
     <mxGraphModel dx="911" dy="1127" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
       <root>
@@ -979,7 +979,7 @@
     </mxGraphModel>
   </diagram>
   <diagram name="GRAFCET G6" id="p273">
-    <mxGraphModel dx="3316" dy="1578" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="2402" dy="710" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -1149,7 +1149,7 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="c329" parent="1" style="html=1;fillColor=#000000;strokeColor=#000000;labelPosition=left;verticalLabelPosition=middle;align=right;verticalAlign=middle;fontSize=16;spacingRight=6;" value="R68: seq &amp;gt; max_seq + 1" vertex="1">
-          <mxGeometry height="4" width="40" x="225" y="910" as="geometry" />
+          <mxGeometry height="4" width="40" x="225" y="880" as="geometry" />
         </mxCell>
         <mxCell id="c330" edge="1" parent="1" source="c290" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=16;" target="c329" value="">
           <mxGeometry relative="1" as="geometry" />
@@ -1158,7 +1158,7 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="c332" parent="1" style="html=1;fillColor=#000000;strokeColor=#000000;labelPosition=left;verticalLabelPosition=middle;align=right;verticalAlign=middle;fontSize=16;spacingRight=6;" value="R69: seq == max_seq + 1" vertex="1">
-          <mxGeometry height="4" width="40" x="75" y="910" as="geometry" />
+          <mxGeometry height="4" width="40" x="90" y="843" as="geometry" />
         </mxCell>
         <mxCell id="c333" edge="1" parent="1" source="c290" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=16;" target="c332" value="">
           <mxGeometry relative="1" as="geometry" />
@@ -1219,6 +1219,324 @@
         </mxCell>
         <mxCell id="c352" edge="1" parent="1" source="c350" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=16;" target="c275" value="">
           <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="IDEF0 A1" id="pA1">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t1" parent="1" style="text;html=1;fontSize=16;fontStyle=1;align=left;" value="IDEF0 A1：產生感測數據" vertex="1">
+          <mxGeometry height="30" width="500" x="40" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="b11" parent="1" style="whiteSpace=wrap;html=1;fontStyle=1;fontSize=16;" value="排程取樣時機&lt;br&gt;A11" vertex="1">
+          <mxGeometry height="80" width="180" x="200" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="b12" parent="1" style="whiteSpace=wrap;html=1;fontStyle=1;fontSize=16;" value="更新感測器狀態&lt;br&gt;A12" vertex="1">
+          <mxGeometry height="80" width="180" x="460" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="b13" parent="1" style="whiteSpace=wrap;html=1;fontStyle=1;fontSize=16;" value="產生感測值&lt;br&gt;A13" vertex="1">
+          <mxGeometry height="80" width="180" x="720" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="i11" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;entryX=0;entryY=0.5;" target="b11" value="虛擬設備參數">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="60" y="160" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c11" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;entryX=0.5;entryY=0;" target="b11" value="取樣週期(intervalMs)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="290" y="60" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m11" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;entryX=0.5;entryY=1;" target="b11" value="millis()">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="290" y="260" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="b11" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;exitX=1;exitY=0.3;entryX=0;entryY=0.5;" target="b12" value="取樣觸發">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="b11" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;exitX=1;exitY=0.8;entryX=0;entryY=0.7;" target="b13" value="取樣觸發">
+          <mxGeometry relative="1" x="0.0316" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c12" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;entryX=0.5;entryY=0;" target="b12" value="故障參數(stuckEnter/stuckExit)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="550" y="210" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="b12" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;exitX=1;exitY=0.5;entryX=0;entryY=0.3;" target="b13" value="stuck 旗標">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="o11" edge="1" parent="1" source="b13" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;exitX=1;exitY=0.5;" value="原始感測值">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1060" y="460" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m13" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;entryX=0.5;entryY=1;" target="b13" value="ESP32-S3(esp_random)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="810" y="580" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="IDEF0 A3" id="pA3">
+    <mxGraphModel dx="1233" dy="899" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t3" parent="1" style="text;html=1;fontSize=16;fontStyle=1;align=left;" value="IDEF0 A3：排程延遲發送" vertex="1">
+          <mxGeometry height="30" width="500" x="40" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="b31" parent="1" style="whiteSpace=wrap;html=1;fontStyle=1;fontSize=16;" value="判斷丟包&lt;br&gt;A31" vertex="1">
+          <mxGeometry height="80" width="180" x="160" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="b32" parent="1" style="whiteSpace=wrap;html=1;fontStyle=1;fontSize=16;" value="排入延遲佇列&lt;br&gt;A32" vertex="1">
+          <mxGeometry height="80" width="180" x="400" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="b33" parent="1" style="whiteSpace=wrap;html=1;fontStyle=1;fontSize=16;" value="注入重複&lt;br&gt;A33" vertex="1">
+          <mxGeometry height="80" width="180" x="640" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="b34" parent="1" style="whiteSpace=wrap;html=1;fontStyle=1;fontSize=16;" value="發佈到期封包&lt;br&gt;A34" vertex="1">
+          <mxGeometry height="80" width="180" x="880" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="i31" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;entryX=0;entryY=0.5;" target="b31" value="帶 CRC 的封包">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="160" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c31" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;entryX=0.5;entryY=0;" target="b31" value="故障參數(dropRate)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="250" y="60" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e31" edge="1" parent="1" source="b31" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;exitX=1;exitY=0.3;entryX=0;entryY=0.5;" target="b32" value="保留封包">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e32" edge="1" parent="1" source="b31" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;exitX=1;exitY=0.8;entryX=0;entryY=0.5;" target="b33" value="保留封包">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c32" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;entryX=0.5;entryY=0;" target="b32" value="故障參數(maxDelayMs)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="490" y="190" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m32" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;entryX=0.5;entryY=1;" target="b32" value="延遲佇列(QUEUE_SIZE=24)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="490" y="390" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c33" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;entryX=0.5;entryY=0;" target="b33" value="故障參數(dupRate)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="730" y="320" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e33" edge="1" parent="1" source="b32" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;exitX=1;exitY=0.5;entryX=0;entryY=0.3;" target="b34" value="佇列項目">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e34" edge="1" parent="1" source="b33" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;exitX=1;exitY=0.5;entryX=0;entryY=0.7;" target="b34" value="重複佇列項目">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c34" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;entryX=0.5;entryY=0;" target="b34" value="連線狀態">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="970" y="450" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="o31" edge="1" parent="1" source="b34" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;exitX=1;exitY=0.3;" value="遙測封包">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1220" y="534" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="o32" edge="1" parent="1" source="b34" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;exitX=1;exitY=0.7;" value="統計計數(dropped, dup, qFull, sent)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1220" y="566" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m34" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;entryX=0.5;entryY=1;" target="b34" value="PubSubClient">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="970" y="650" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="IDEF0 A4" id="pA4">
+    <mxGraphModel dx="1233" dy="899" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t4" parent="1" style="text;html=1;fontSize=16;fontStyle=1;align=left;" value="IDEF0 A4：管理網路連線" vertex="1">
+          <mxGeometry height="30" width="500" x="40" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="b41" parent="1" style="whiteSpace=wrap;html=1;fontStyle=1;fontSize=16;" value="連線 Wi-Fi&lt;br&gt;A41" vertex="1">
+          <mxGeometry height="80" width="180" x="160" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="b42" parent="1" style="whiteSpace=wrap;html=1;fontStyle=1;fontSize=16;" value="連線 MQTT&lt;br&gt;A42" vertex="1">
+          <mxGeometry height="80" width="180" x="400" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="b43" parent="1" style="whiteSpace=wrap;html=1;fontStyle=1;fontSize=16;" value="觸發斷網&lt;br&gt;A43" vertex="1">
+          <mxGeometry height="80" width="180" x="640" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="b44" parent="1" style="whiteSpace=wrap;html=1;fontStyle=1;fontSize=16;" value="計時恢復連線&lt;br&gt;A44" vertex="1">
+          <mxGeometry height="80" width="180" x="880" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="c41" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;entryX=0.5;entryY=0;" target="b41" value="Wi-Fi 設定(SSID/PASS)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="250" y="60" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m41" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;entryX=0.5;entryY=1;" target="b41" value="ESP32 Wi-Fi、DIR-612">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="250" y="260" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e41" edge="1" parent="1" source="b41" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="b42" value="Wi-Fi 狀態">
+          <mxGeometry relative="1" x="-0.3684" y="10" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c42" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;entryX=0.5;entryY=0;" target="b42" value="MQTT 設定(broker IP:port)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="490" y="190" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m42" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;entryX=0.5;entryY=1;" target="b42" value="PubSubClient">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="490" y="390" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="o41" edge="1" parent="1" source="b42" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;exitX=1;exitY=0.2;" value="連線狀態（至 A3、A5）">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1220" y="266" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e42" edge="1" parent="1" source="b42" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;exitX=1;exitY=0.6;entryX=0.3;entryY=0;" target="b43" value="連線狀態">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c43" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;entryX=0.7;entryY=0;" target="b43" value="故障參數(outageRate)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="766" y="330" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="i43" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;entryX=0;entryY=0.5;" target="b43" value="斷網觸發(forceOutage)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="520" y="420" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="o42" edge="1" parent="1" source="b43" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;exitX=1;exitY=0.15;" value="統計計數(outages)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1220" y="392" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e43" edge="1" parent="1" source="b43" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;exitX=1;exitY=0.6;entryX=0;entryY=0.5;" target="b44" value="斷網命令">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c44" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;entryX=0.5;entryY=0;" target="b44" value="故障參數(outageMs)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="970" y="460" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e44" edge="1" parent="1" source="b44" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;dashed=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="b41" value="重連請求">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1100" y="550" />
+              <mxPoint x="1100" y="700" />
+              <mxPoint x="100" y="700" />
+              <mxPoint x="100" y="160" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="IDEF0 A5" id="pA5">
+    <mxGraphModel dx="1265" dy="922" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t5" parent="1" style="text;html=1;fontSize=16;fontStyle=1;align=left;" value="IDEF0 A5：處理控制與統計" vertex="1">
+          <mxGeometry height="30" width="500" x="40" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="b51" parent="1" style="whiteSpace=wrap;html=1;fontStyle=1;fontSize=16;" value="接收控制訊息&lt;br&gt;A51" vertex="1">
+          <mxGeometry height="80" width="180" x="160" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="b52" parent="1" style="whiteSpace=wrap;html=1;fontStyle=1;fontSize=16;" value="更新故障參數&lt;br&gt;A52" vertex="1">
+          <mxGeometry height="80" width="180" x="400" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="b53" parent="1" style="whiteSpace=wrap;html=1;fontStyle=1;fontSize=16;" value="累計統計計數&lt;br&gt;A53" vertex="1">
+          <mxGeometry height="80" width="180" x="640" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="b54" parent="1" style="whiteSpace=wrap;html=1;fontStyle=1;fontSize=16;" value="發佈統計資訊&lt;br&gt;A54" vertex="1">
+          <mxGeometry height="80" width="180" x="880" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="i51" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;entryX=0;entryY=0.5;" target="b51" value="控制訊息(sim/control)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="20" y="160" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m51" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;entryX=0.5;entryY=1;" target="b51" value="PubSubClient callback、retained 訊息">
+          <mxGeometry relative="1" x="-0.6667" y="30" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="250" y="260" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e51" edge="1" parent="1" source="b51" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="b52" value="JSON 參數">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m52" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;entryX=0.5;entryY=1;" target="b52" value="ArduinoJson">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="490" y="390" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="o51" edge="1" parent="1" source="b52" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;exitX=1;exitY=0.3;" value="故障參數(FaultCfg)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1220" y="274" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="o52" edge="1" parent="1" source="b52" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;exitX=1;exitY=0.7;" value="斷網觸發(forceOutage)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1220" y="306" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="i53" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;entryX=0;entryY=0.5;" target="b53" value="統計計數">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="530" y="420" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m53" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;entryX=0.5;entryY=1;" target="b53" value="統計結構 st、ESP.getFreeHeap()">
+          <mxGeometry relative="1" x="-0.6667" y="10" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="730" y="520" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e53" edge="1" parent="1" source="b53" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="b54" value="統計快照">
+          <mxGeometry relative="1" x="-0.2632" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c54a" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;entryX=0.25;entryY=0;" target="b54" value="統計週期(10 s)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="925" y="450" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c54b" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;entryX=0.75;entryY=0;" target="b54" value="連線狀態">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1015" y="450" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="o53" edge="1" parent="1" source="b54" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;exitX=1;exitY=0.5;" value="統計資訊(sim/stats)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1220" y="550" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m54" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;fontSize=16;entryX=0.5;entryY=1;" target="b54" value="PubSubClient">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="970" y="650" as="sourcePoint" />
+          </mxGeometry>
         </mxCell>
       </root>
     </mxGraphModel>

@@ -1,0 +1,115 @@
+[LOG] console = /home/lishunbin/Arduino/115-1-embedded-project-001/115-1-embedded-project-002/esp32_fault_sim_miat/logs/console_20261229_152649.log
+[LOG] events  = /home/lishunbin/Arduino/115-1-embedded-project-001/115-1-embedded-project-002/esp32_fault_sim_miat/logs/events_20261229_152649.jsonl
+[LOG] summary = /home/lishunbin/Arduino/115-1-embedded-project-001/115-1-embedded-project-002/esp32_fault_sim_miat/logs/summary_20261229_152649.csv
+[MQTT] connecting to localhost:1883 ...
+[MQTT] connected to localhost rc=Success
+
+=== SUMMARY {'ok': 0, 'corrupt': 0, 'dup': 0, 'reorder': 0, 'gap': 0, 'sensor_fail': 0, 'stuck': 0, 'stuck_detected': 0, 'offline_buffered': 0} | confirmed_lost(>5s)={} ===
+
+[dev-01] seq=0 offline_buffered
+[dev-02] seq=0 offline_buffered
+[dev-03] seq=0 offline_buffered
+[dev-04] seq=0 offline_buffered
+[dev-00] seq=0 offline_buffered
+[dev-01] seq=1 offline_buffered
+[dev-02] seq=1 offline_buffered
+[dev-00] seq=1 offline_buffered
+[dev-04] seq=1 offline_buffered
+[dev-03] seq=1 offline_buffered
+[dev-01] seq=2 offline_buffered
+[dev-02] seq=2 offline_buffered
+[dev-00] seq=2 offline_buffered
+[dev-00] seq=3 offline_buffered
+[dev-04] seq=2 offline_buffered
+[dev-01] seq=3 offline_buffered
+[dev-02] seq=3 offline_buffered
+[dev-03] seq=2 offline_buffered
+[dev-00] seq=4 offline_buffered
+[dev-00] seq=5 offline_buffered
+[dev-01] seq=4 offline_buffered
+[dev-02] seq=4 offline_buffered
+[dev-04] seq=3 offline_buffered
+[dev-03] seq=3 offline_buffered
+[dev-00] seq=6 offline_buffered
+[dev-01] seq=5 offline_buffered
+[dev-02] seq=6 gap(1)
+
+=== SUMMARY {'ok': 5, 'corrupt': 0, 'dup': 0, 'reorder': 0, 'gap': 1, 'sensor_fail': 0, 'stuck': 0, 'stuck_detected': 0, 'offline_buffered': 26} | confirmed_lost(>5s)={'dev-01': 0, 'dev-02': 0, 'dev-03': 0, 'dev-04': 0, 'dev-00': 0} ===
+
+[dev-00] seq=9 offline_buffered
+[dev-04] seq=5 offline_buffered
+[dev-01] seq=7 offline_buffered
+[dev-02] seq=7 offline_buffered
+[dev-00] seq=10 offline_buffered
+[dev-03] seq=5 offline_buffered
+[dev-00] seq=11 offline_buffered
+[dev-01] seq=8 offline_buffered
+[dev-02] seq=8 offline_buffered
+[dev-04] seq=6 offline_buffered
+[dev-02] seq=8 dup,offline_buffered
+[STATS] {'gen': 49, 'sent': 48, 'dropped': 1, 'dup': 1, 'corrupt': 0, 'sensorFail': 0, 'outages': 1, 'qFull': 0, 'heap': 265920} | expected_sent≈49 diff=-1
+[CORRUPT/CRC] dev-02: '{"id":"dev-02","seq":10,"ts":31677,"temp":29'
+
+=== SUMMARY {'ok': 13, 'corrupt': 1, 'dup': 1, 'reorder': 0, 'gap': 1, 'sensor_fail': 0, 'stuck': 0, 'stuck_detected': 0, 'offline_buffered': 37} | confirmed_lost(>5s)={'dev-01': 0, 'dev-02': 1, 'dev-03': 0, 'dev-04': 0, 'dev-00': 0} ===
+
+[STATS] {'gen': 64, 'sent': 63, 'dropped': 2, 'dup': 1, 'corrupt': 1, 'sensorFail': 0, 'outages': 1, 'qFull': 0, 'heap': 265920} | expected_sent≈63 diff=0
+[dev-01] seq=13 gap(1)
+
+=== SUMMARY {'ok': 28, 'corrupt': 1, 'dup': 1, 'reorder': 0, 'gap': 2, 'sensor_fail': 0, 'stuck': 0, 'stuck_detected': 0, 'offline_buffered': 37} | confirmed_lost(>5s)={'dev-01': 0, 'dev-02': 1, 'dev-03': 0, 'dev-04': 0, 'dev-00': 0} ===
+
+[dev-01] seq=16 stuck
+[dev-04] seq=12 dup
+[STATS] {'gen': 82, 'sent': 82, 'dropped': 2, 'dup': 2, 'corrupt': 1, 'sensorFail': 0, 'outages': 1, 'qFull': 0, 'heap': 265920} | expected_sent≈82 diff=0
+[CORRUPT/CRC] dev-00: '{"id":"dev-00","seq":24,"ts":51676,"temp'
+[dev-01] seq=17 stuck
+
+=== SUMMARY {'ok': 40, 'corrupt': 2, 'dup': 2, 'reorder': 0, 'gap': 2, 'sensor_fail': 0, 'stuck': 2, 'stuck_detected': 0, 'offline_buffered': 37} | confirmed_lost(>5s)={'dev-01': 1, 'dev-02': 1, 'dev-03': 0, 'dev-04': 0, 'dev-00': 0} ===
+
+[dev-01] seq=17 dup,stuck
+[dev-02] seq=18 gap(1)
+[dev-01] seq=18 stuck
+[STATS] {'gen': 97, 'sent': 95, 'dropped': 5, 'dup': 3, 'corrupt': 2, 'sensorFail': 0, 'outages': 1, 'qFull': 0, 'heap': 265920} | expected_sent≈95 diff=0
+
+=== SUMMARY {'ok': 48, 'corrupt': 2, 'dup': 3, 'reorder': 0, 'gap': 3, 'sensor_fail': 0, 'stuck': 4, 'stuck_detected': 0, 'offline_buffered': 37} | confirmed_lost(>5s)={'dev-01': 1, 'dev-02': 2, 'dev-03': 0, 'dev-04': 0, 'dev-00': 0} ===
+
+[dev-03] seq=13 offline_buffered
+[dev-00] seq=29 offline_buffered
+[dev-01] seq=20 gap(1),stuck_detected,stuck,offline_buffered
+[dev-02] seq=20 offline_buffered
+[dev-04] seq=15 gap(1),offline_buffered
+[dev-00] seq=30 offline_buffered
+[dev-01] seq=21 stuck_detected,stuck,offline_buffered
+[dev-02] seq=21 offline_buffered
+[dev-00] seq=31 offline_buffered
+[dev-04] seq=16 offline_buffered
+[dev-01] seq=22 stuck_detected,stuck
+[STATS] {'gen': 114, 'sent': 110, 'dropped': 7, 'dup': 3, 'corrupt': 2, 'sensorFail': 0, 'outages': 2, 'qFull': 0, 'heap': 265916} | expected_sent≈110 diff=0
+[dev-01] seq=23 stuck_detected,stuck
+
+=== SUMMARY {'ok': 54, 'corrupt': 2, 'dup': 3, 'reorder': 0, 'gap': 5, 'sensor_fail': 0, 'stuck': 8, 'stuck_detected': 4, 'offline_buffered': 47} | confirmed_lost(>5s)={'dev-01': 2, 'dev-02': 2, 'dev-03': 0, 'dev-04': 1, 'dev-00': 0} ===
+
+[dev-01] seq=24 stuck_detected,stuck
+[dev-03] seq=16 gap(2)
+[dev-01] seq=25 stuck_detected,stuck
+[dev-04] seq=19 gap(1)
+[dev-01] seq=26 stuck_detected,stuck
+
+=== SUMMARY {'ok': 62, 'corrupt': 2, 'dup': 3, 'reorder': 0, 'gap': 7, 'sensor_fail': 0, 'stuck': 11, 'stuck_detected': 7, 'offline_buffered': 47} | confirmed_lost(>5s)={'dev-01': 2, 'dev-02': 2, 'dev-03': 2, 'dev-04': 2, 'dev-00': 0} ===
+
+[dev-00] seq=39 offline_buffered
+[dev-04] seq=20 offline_buffered
+[dev-01] seq=27 stuck_detected,stuck,offline_buffered
+[dev-02] seq=27 offline_buffered
+[dev-03] seq=18 offline_buffered
+[dev-00] seq=40 offline_buffered
+[dev-02] seq=29 gap(1)
+Traceback (most recent call last):
+  File "/home/lishunbin/Arduino/115-1-embedded-project-001/115-1-embedded-project-002/esp32_fault_sim_miat/analyzer.py", line 179, in <module>
+    client.loop_stop()
+  File "/home/lishunbin/Arduino/115-1-embedded-project-001/115-1-embedded-project-002/esp32_fault_sim_miat/esp32iot-001/lib/python3.10/site-packages/paho/mqtt/client.py", line 2368, in loop_stop
+    self._thread.join()
+  File "/usr/lib/python3.10/threading.py", line 1096, in join
+    self._wait_for_tstate_lock()
+  File "/usr/lib/python3.10/threading.py", line 1116, in _wait_for_tstate_lock
+    if lock.acquire(block, timeout):
+KeyboardInterrupt

@@ -1,0 +1,102 @@
+{"dev": "dev-00", "seq": 0, "t": 1798528921.242, "kind": "ok"}
+{"dev": "dev-03", "seq": 0, "raw": "{\"id\":\"dev-03\",\"seq\":0,\"ts\":3613,\"temp\":21.14,\"hum\":42.68,\"st", "t": 1798528921.434, "kind": "corrupt_crc"}
+{"dev": "dev-02", "seq": 0, "t": 1798528921.559, "kind": "ok"}
+{"dev": "dev-01", "seq": 0, "t": 1798528922.033, "kind": "ok"}
+{"dev": "dev-04", "seq": 0, "t": 1798528922.253, "kind": "ok"}
+{"dev": "dev-00", "seq": 1, "t": 1798528923.446, "kind": "ok"}
+{"dev": "dev-02", "seq": 1, "tags": ["stuck"], "temp": 21.4, "hum": 46.2, "rssi": -33, "t": 1798528925.456, "kind": "tagged"}
+{"dev": "dev-03", "seq": 1, "t": 1798528925.468, "kind": "ok"}
+{"dev": "dev-00", "seq": 2, "t": 1798528926.653, "kind": "ok"}
+{"dev": "dev-01", "seq": 1, "t": 1798528926.879, "kind": "ok"}
+{"dev": "dev-04", "seq": 1, "t": 1798528926.977, "kind": "ok"}
+{"gen": 11, "sent": 11, "dropped": 0, "dup": 0, "corrupt": 1, "sensorFail": 0, "outages": 0, "qFull": 0, "heap": 275964, "expected": 11, "diff": 0, "t": 1798528927.551, "kind": "stats"}
+{"dev": "dev-03", "seq": 2, "t": 1798528929.158, "kind": "ok"}
+{"counts": {"ok": 10, "corrupt": 1, "dup": 0, "reorder": 0, "gap": 0, "sensor_fail": 0, "stuck": 1, "stuck_detected": 0, "offline_buffered": 0}, "lost": {"dev-00": 0, "dev-03": 0, "dev-02": 0, "dev-01": 0, "dev-04": 0}, "t": 1798528929.463, "kind": "summary"}
+{"dev": "dev-02", "seq": 2, "tags": ["stuck"], "temp": 21.4, "hum": 46.2, "rssi": -33, "t": 1798528929.508, "kind": "tagged"}
+{"dev": "dev-00", "seq": 3, "t": 1798528931.055, "kind": "ok"}
+{"dev": "dev-01", "seq": 2, "t": 1798528931.159, "kind": "ok"}
+{"dev": "dev-03", "seq": 3, "t": 1798528932.277, "kind": "ok"}
+{"dev": "dev-00", "seq": 4, "t": 1798528932.815, "kind": "ok"}
+{"dev": "dev-02", "seq": 3, "tags": ["stuck"], "temp": 21.4, "hum": 46.2, "rssi": -33, "t": 1798528933.561, "kind": "tagged"}
+{"dev": "dev-00", "seq": 5, "t": 1798528935.436, "kind": "ok"}
+{"dev": "dev-01", "seq": 3, "t": 1798528935.717, "kind": "ok"}
+{"dev": "dev-03", "seq": 4, "t": 1798528936.28, "kind": "ok"}
+{"dev": "dev-04", "seq": 3, "tags": ["gap(1)"], "temp": 23.28, "hum": 56.97, "rssi": -33, "t": 1798528936.805, "kind": "tagged"}
+{"dev": "dev-02", "seq": 4, "tags": ["stuck"], "temp": 21.4, "hum": 46.2, "rssi": -35, "t": 1798528937.213, "kind": "tagged"}
+{"gen": 24, "sent": 23, "dropped": 1, "dup": 0, "corrupt": 1, "sensorFail": 0, "outages": 0, "qFull": 0, "heap": 275964, "expected": 23, "diff": 0, "t": 1798528937.556, "kind": "stats"}
+{"dev": "dev-00", "seq": 6, "t": 1798528938.707, "kind": "ok"}
+{"dev": "dev-03", "seq": 5, "tags": ["stuck"], "temp": 20.43, "hum": 44.54, "rssi": -34, "t": 1798528939.225, "kind": "tagged"}
+{"counts": {"ok": 18, "corrupt": 1, "dup": 0, "reorder": 0, "gap": 1, "sensor_fail": 0, "stuck": 5, "stuck_detected": 0, "offline_buffered": 0}, "lost": {"dev-00": 0, "dev-03": 0, "dev-02": 0, "dev-01": 0, "dev-04": 0}, "t": 1798528939.473, "kind": "summary"}
+{"dev": "dev-01", "seq": 4, "t": 1798528940.306, "kind": "ok"}
+{"dev": "dev-04", "seq": 4, "t": 1798528941.499, "kind": "ok"}
+{"dev": "dev-00", "seq": 7, "t": 1798528941.671, "kind": "ok"}
+{"dev": "dev-02", "seq": 5, "raw": "{\"id\":\"dev-02\",\"seq\":5,\"ts\":23464,\"temp\":21.4,\"hum\":46.2,\"stuck\":true,\u0002rssi\":-35}*9048329A", "t": 1798528941.817, "kind": "corrupt_crc"}
+{"dev": "dev-03", "seq": 6, "tags": ["stuck"], "temp": 20.43, "hum": 44.54, "rssi": -34, "t": 1798528943.457, "kind": "tagged"}
+{"dev": "dev-00", "seq": 8, "t": 1798528944.048, "kind": "ok"}
+{"dev": "dev-01", "seq": 5, "t": 1798528944.142, "kind": "ok"}
+{"dev": "dev-02", "seq": 6, "tags": ["stuck"], "temp": 21.4, "hum": 46.2, "rssi": -34, "t": 1798528945.199, "kind": "tagged"}
+{"dev": "dev-04", "seq": 5, "t": 1798528946.131, "kind": "ok"}
+{"dev": "dev-03", "seq": 7, "tags": ["stuck"], "temp": 20.43, "hum": 44.54, "rssi": -33, "t": 1798528946.817, "kind": "tagged"}
+{"dev": "dev-00", "seq": 9, "t": 1798528947.154, "kind": "ok"}
+{"gen": 37, "sent": 36, "dropped": 1, "dup": 0, "corrupt": 2, "sensorFail": 0, "outages": 0, "qFull": 0, "heap": 275964, "expected": 36, "diff": 0, "t": 1798528947.556, "kind": "stats"}
+{"dev": "dev-01", "seq": 6, "t": 1798528949.173, "kind": "ok"}
+{"counts": {"ok": 26, "corrupt": 2, "dup": 0, "reorder": 0, "gap": 1, "sensor_fail": 0, "stuck": 8, "stuck_detected": 0, "offline_buffered": 0}, "lost": {"dev-00": 0, "dev-03": 0, "dev-02": 0, "dev-01": 0, "dev-04": 1}, "t": 1798528949.483, "kind": "summary"}
+{"dev": "dev-02", "seq": 7, "tags": ["stuck_detected", "stuck"], "temp": 21.4, "hum": 46.2, "rssi": -33, "t": 1798528949.488, "kind": "tagged"}
+{"dev": "dev-03", "seq": 8, "tags": ["stuck"], "temp": 20.43, "hum": 44.54, "rssi": -34, "t": 1798528950.696, "kind": "tagged"}
+{"dev": "dev-04", "seq": 6, "t": 1798528950.786, "kind": "ok"}
+{"dev": "dev-00", "seq": 11, "tags": ["gap(1)"], "temp": 24.66, "hum": 42.55, "rssi": -34, "t": 1798528952.85, "kind": "tagged"}
+{"dev": "dev-01", "seq": 7, "t": 1798528953.083, "kind": "ok"}
+{"dev": "dev-02", "seq": 8, "tags": ["stuck_detected", "stuck"], "temp": 21.4, "hum": 46.2, "rssi": -34, "t": 1798528953.316, "kind": "tagged"}
+{"dev": "dev-03", "seq": 9, "tags": ["stuck"], "temp": 20.43, "hum": 44.54, "rssi": -34, "t": 1798528953.793, "kind": "tagged"}
+{"dev": "dev-04", "seq": 7, "t": 1798528955.366, "kind": "ok"}
+{"dev": "dev-00", "seq": 12, "t": 1798528956.002, "kind": "ok"}
+{"dev": "dev-02", "seq": 9, "tags": ["stuck_detected", "stuck"], "temp": 21.4, "hum": 46.2, "rssi": -34, "t": 1798528957.232, "kind": "tagged"}
+{"gen": 51, "sent": 47, "dropped": 2, "dup": 0, "corrupt": 2, "sensorFail": 0, "outages": 0, "qFull": 0, "heap": 275964, "expected": 49, "diff": -2, "t": 1798528957.581, "kind": "stats"}
+{"dev": "dev-01", "seq": 8, "t": 1798528957.942, "kind": "ok"}
+{"dev": "dev-03", "seq": 10, "tags": ["stuck_detected", "stuck"], "temp": 20.43, "hum": 44.54, "rssi": -35, "t": 1798528957.976, "kind": "tagged"}
+{"dev": "dev-00", "seq": 13, "t": 1798528958.669, "kind": "ok"}
+{"counts": {"ok": 32, "corrupt": 2, "dup": 0, "reorder": 0, "gap": 2, "sensor_fail": 0, "stuck": 14, "stuck_detected": 4, "offline_buffered": 0}, "lost": {"dev-00": 1, "dev-03": 0, "dev-02": 0, "dev-01": 0, "dev-04": 1}, "t": 1798528959.492, "kind": "summary"}
+{"dev": "dev-04", "seq": 8, "t": 1798528959.684, "kind": "ok"}
+{"dev": "dev-02", "seq": 10, "tags": ["stuck_detected", "stuck"], "temp": 21.4, "hum": 46.2, "rssi": -36, "t": 1798528961.364, "kind": "tagged"}
+{"dev": "dev-03", "seq": 11, "tags": ["stuck_detected", "stuck"], "temp": 20.43, "hum": 44.54, "rssi": -35, "t": 1798528961.403, "kind": "tagged"}
+{"dev": "dev-00", "seq": 14, "t": 1798528961.823, "kind": "ok"}
+{"dev": "dev-01", "seq": 9, "t": 1798528962.402, "kind": "ok"}
+{"dev": "dev-04", "seq": 9, "t": 1798528964.313, "kind": "ok"}
+{"dev": "dev-02", "seq": 11, "tags": ["stuck_detected", "stuck"], "temp": 21.4, "hum": 46.2, "rssi": -34, "t": 1798528964.674, "kind": "tagged"}
+{"dev": "dev-00", "seq": 15, "t": 1798528964.682, "kind": "ok"}
+{"dev": "dev-03", "seq": 12, "raw": "{\"id\":\"dev-03\",\"seq\":12,\"ts\":46930,\"temp\":20.43,\"hum\":44.54,", "t": 1798528964.915, "kind": "corrupt_crc"}
+{"dev": "dev-01", "seq": 10, "tags": ["stuck"], "temp": 25.83, "hum": 47, "rssi": -34, "t": 1798528966.977, "kind": "tagged"}
+{"dev": "dev-00", "seq": 16, "t": 1798528967.421, "kind": "ok"}
+{"gen": 63, "sent": 61, "dropped": 2, "dup": 0, "corrupt": 3, "sensorFail": 0, "outages": 0, "qFull": 0, "heap": 275964, "expected": 61, "diff": 0, "t": 1798528967.555, "kind": "stats"}
+{"dev": "dev-02", "seq": 12, "tags": ["stuck_detected", "stuck"], "temp": 21.4, "hum": 46.2, "rssi": -34, "t": 1798528968.57, "kind": "tagged"}
+{"dev": "dev-03", "seq": 13, "tags": ["stuck_detected", "stuck"], "temp": 20.43, "hum": 44.54, "rssi": -33, "t": 1798528968.601, "kind": "tagged"}
+{"dev": "dev-04", "seq": 10, "t": 1798528969.492, "kind": "ok"}
+{"counts": {"ok": 39, "corrupt": 3, "dup": 0, "reorder": 0, "gap": 2, "sensor_fail": 0, "stuck": 20, "stuck_detected": 9, "offline_buffered": 0}, "lost": {"dev-00": 1, "dev-03": 0, "dev-02": 0, "dev-01": 0, "dev-04": 1}, "t": 1798528969.503, "kind": "summary"}
+{"dev": "dev-01", "seq": 11, "tags": ["stuck"], "temp": 25.83, "hum": 47, "rssi": -34, "t": 1798528971.162, "kind": "tagged"}
+{"dev": "dev-03", "seq": 14, "tags": ["stuck_detected", "stuck"], "temp": 20.43, "hum": 44.54, "rssi": -34, "t": 1798528971.798, "kind": "tagged"}
+{"dev": "dev-02", "seq": 13, "tags": ["stuck_detected", "stuck"], "temp": 21.4, "hum": 46.2, "rssi": -34, "t": 1798528972.603, "kind": "tagged"}
+{"dev": "dev-00", "seq": 18, "tags": ["gap(1)"], "temp": 25.01, "hum": 42.14, "rssi": -34, "t": 1798528973.207, "kind": "tagged"}
+{"dev": "dev-04", "seq": 11, "t": 1798528974.027, "kind": "ok"}
+{"dev": "dev-03", "seq": 15, "tags": ["stuck_detected", "stuck"], "temp": 20.43, "hum": 44.54, "rssi": -34, "t": 1798528975.562, "kind": "tagged"}
+{"dev": "dev-01", "seq": 12, "raw": "{\"id\":\"dev-01\",\"seq\":12,\"ts\":57573,\"temp\":25.83,\"hum\":47,\"stuck\":true,\"rssi\":-34}*E5DBB08", "t": 1798528975.699, "kind": "corrupt_crc"}
+{"dev": "dev-00", "seq": 19, "t": 1798528976.486, "kind": "ok"}
+{"dev": "dev-02", "seq": 14, "tags": ["stuck_detected", "stuck"], "temp": 21.4, "hum": 46.2, "rssi": -34, "t": 1798528976.5, "kind": "tagged"}
+{"gen": 76, "sent": 73, "dropped": 3, "dup": 0, "corrupt": 4, "sensorFail": 0, "outages": 0, "qFull": 0, "heap": 275964, "expected": 73, "diff": 0, "t": 1798528977.556, "kind": "stats"}
+{"dev": "dev-04", "seq": 12, "t": 1798528978.564, "kind": "ok"}
+{"dev": "dev-03", "seq": 16, "tags": ["stuck_detected", "stuck"], "temp": 20.43, "hum": 44.54, "rssi": -34, "t": 1798528979.16, "kind": "tagged"}
+{"counts": {"ok": 42, "corrupt": 4, "dup": 0, "reorder": 0, "gap": 3, "sensor_fail": 0, "stuck": 26, "stuck_detected": 14, "offline_buffered": 0}, "lost": {"dev-00": 2, "dev-03": 0, "dev-02": 0, "dev-01": 0, "dev-04": 1}, "t": 1798528979.513, "kind": "summary"}
+{"dev": "dev-00", "seq": 20, "t": 1798528979.675, "kind": "ok"}
+{"dev": "dev-01", "seq": 13, "tags": ["stuck"], "temp": 25.83, "hum": 47, "rssi": -34, "t": 1798528980.308, "kind": "tagged"}
+{"dev": "dev-02", "seq": 15, "tags": ["stuck_detected", "stuck"], "temp": 21.4, "hum": 46.2, "rssi": -33, "t": 1798528980.8, "kind": "tagged"}
+{"dev": "dev-00", "seq": 21, "t": 1798528982.696, "kind": "ok"}
+{"dev": "dev-03", "seq": 17, "tags": ["stuck_detected", "stuck"], "temp": 20.43, "hum": 44.54, "rssi": -34, "t": 1798528982.73, "kind": "tagged"}
+{"dev": "dev-04", "seq": 13, "t": 1798528982.956, "kind": "ok"}
+{"dev": "dev-02", "seq": 16, "tags": ["stuck_detected", "stuck"], "temp": 21.4, "hum": 46.2, "rssi": -35, "t": 1798528984.213, "kind": "tagged"}
+{"dev": "dev-01", "seq": 14, "tags": ["stuck"], "temp": 25.83, "hum": 47, "rssi": -35, "t": 1798528984.369, "kind": "tagged"}
+{"dev": "dev-00", "seq": 22, "t": 1798528985.598, "kind": "ok"}
+{"dev": "dev-03", "seq": 18, "tags": ["stuck_detected", "stuck"], "temp": 20.43, "hum": 44.54, "rssi": -34, "t": 1798528986.393, "kind": "tagged"}
+{"dev": "dev-04", "seq": 14, "t": 1798528987.41, "kind": "ok"}
+{"gen": 89, "sent": 86, "dropped": 3, "dup": 0, "corrupt": 4, "sensorFail": 0, "outages": 0, "qFull": 0, "heap": 275964, "expected": 86, "diff": 0, "t": 1798528987.557, "kind": "stats"}
+{"dev": "dev-00", "seq": 23, "t": 1798528988.586, "kind": "ok"}
+{"dev": "dev-01", "seq": 15, "tags": ["stuck"], "temp": 25.83, "hum": 47, "rssi": -34, "t": 1798528988.993, "kind": "tagged"}
+{"counts": {"ok": 48, "corrupt": 4, "dup": 0, "reorder": 0, "gap": 3, "sensor_fail": 0, "stuck": 33, "stuck_detected": 18, "offline_buffered": 0}, "lost": {"dev-00": 2, "dev-03": 0, "dev-02": 0, "dev-01": 0, "dev-04": 1}, "t": 1798528988.994, "kind": "summary"}

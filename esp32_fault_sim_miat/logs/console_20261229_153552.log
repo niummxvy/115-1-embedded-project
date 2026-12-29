@@ -1,0 +1,294 @@
+[LOG] console = /home/lishunbin/Arduino/115-1-embedded-project-001/115-1-embedded-project-002/esp32_fault_sim_miat/logs/console_20261229_153552.log
+[LOG] events  = /home/lishunbin/Arduino/115-1-embedded-project-001/115-1-embedded-project-002/esp32_fault_sim_miat/logs/events_20261229_153552.jsonl
+[LOG] summary = /home/lishunbin/Arduino/115-1-embedded-project-001/115-1-embedded-project-002/esp32_fault_sim_miat/logs/summary_20261229_153552.csv
+[MQTT] connecting to localhost:1883 ...
+[MQTT] connected to localhost rc=Success
+
+=== SUMMARY {'ok': 0, 'corrupt': 0, 'dup': 0, 'reorder': 0, 'gap': 0, 'sensor_fail': 0, 'stuck': 0, 'stuck_detected': 0, 'offline_buffered': 0} | confirmed_lost(>5s)={} ===
+
+[dev-02] seq=0 offline_buffered
+[dev-03] seq=0 offline_buffered
+[dev-04] seq=0 offline_buffered
+[dev-04] seq=0 dup,offline_buffered
+[dev-01] seq=0 offline_buffered
+[dev-00] seq=0 offline_buffered
+[dev-01] seq=1 offline_buffered
+[dev-02] seq=1 offline_buffered
+[dev-00] seq=1 offline_buffered
+[dev-04] seq=1 offline_buffered
+[dev-03] seq=1 offline_buffered
+[dev-00] seq=2 offline_buffered
+[dev-01] seq=2 offline_buffered
+[dev-02] seq=2 offline_buffered
+[dev-00] seq=3 offline_buffered
+[dev-04] seq=2 offline_buffered
+[dev-01] seq=3 offline_buffered
+[dev-02] seq=3 offline_buffered
+[dev-03] seq=2 offline_buffered
+[dev-01] seq=3 dup,offline_buffered
+[dev-00] seq=4 offline_buffered
+[dev-00] seq=5 offline_buffered
+[dev-01] seq=4 offline_buffered
+[dev-02] seq=4 offline_buffered
+[dev-04] seq=3 offline_buffered
+[dev-00] seq=6 offline_buffered
+[dev-03] seq=3 offline_buffered
+[dev-01] seq=5 offline_buffered
+[dev-02] seq=5 offline_buffered
+[dev-01] seq=5 dup,offline_buffered
+[STATS] {'gen': 33, 'sent': 36, 'dropped': 0, 'dup': 3, 'corrupt': 0, 'sensorFail': 0, 'outages': 0, 'qFull': 0, 'heap': 265908} | expected_sent≈36 diff=0
+[CORRUPT/CRC] dev-02: '{"id":"dev-02","seq":8,"ts":256+8,"temp":29.98,"hum":52.08,"'
+[dev-00] seq=11 gap(1)
+[dev-00] seq=10 reorder
+
+=== SUMMARY {'ok': 12, 'corrupt': 1, 'dup': 3, 'reorder': 1, 'gap': 1, 'sensor_fail': 0, 'stuck': 0, 'stuck_detected': 0, 'offline_buffered': 30} | confirmed_lost(>5s)={'dev-02': 0, 'dev-03': 0, 'dev-04': 0, 'dev-01': 0, 'dev-00': 0} ===
+
+[STATS] {'gen': 49, 'sent': 51, 'dropped': 0, 'dup': 3, 'corrupt': 1, 'sensorFail': 0, 'outages': 0, 'qFull': 0, 'heap': 265908} | expected_sent≈52 diff=-1
+[CORRUPT/CRC] dev-00: '{"id":"dev-00","seq":14,"Bs":31695,"temp":19.29,"hum":52.72,'
+[CORRUPT/CRC] dev-00: (duplicate of previous corrupt packet)
+[dev-03] seq=7 dup
+
+=== SUMMARY {'ok': 27, 'corrupt': 3, 'dup': 5, 'reorder': 1, 'gap': 1, 'sensor_fail': 0, 'stuck': 0, 'stuck_detected': 0, 'offline_buffered': 30} | confirmed_lost(>5s)={'dev-02': 0, 'dev-03': 0, 'dev-04': 0, 'dev-01': 0, 'dev-00': 0} ===
+
+[dev-01] seq=13 offline_buffered
+[dev-02] seq=13 offline_buffered
+[dev-00] seq=19 offline_buffered
+[dev-04] seq=10 offline_buffered
+[dev-03] seq=9 offline_buffered
+[dev-01] seq=14 offline_buffered
+[dev-02] seq=14 offline_buffered
+[dev-00] seq=20 offline_buffered
+[CORRUPT/CRC] dev-04: '{"id":"dev-04","seq":11,"ts":45698,"temp":26.82,"hum":50.20,'
+
+=== SUMMARY {'ok': 34, 'corrupt': 4, 'dup': 5, 'reorder': 1, 'gap': 1, 'sensor_fail': 0, 'stuck': 0, 'stuck_detected': 0, 'offline_buffered': 38} | confirmed_lost(>5s)={'dev-02': 0, 'dev-03': 0, 'dev-04': 0, 'dev-01': 0, 'dev-00': 0} ===
+
+[CORRUPT/CRC] dev-04: '{"id":"dev-04","seq":12,"ts":49698,"temp":26.91,"hum":49.71,'
+[STATS] {'gen': 82, 'sent': 87, 'dropped': 0, 'dup': 5, 'corrupt': 4, 'sensorFail': 0, 'outages': 1, 'qFull': 0, 'heap': 265900} | expected_sent≈87 diff=0
+[CORRUPT/CRC] dev-00: '{"id":"dev-00","seq":25,"ts":53697,"temp":18.84,"hum"'
+[dev-03] seq=12 sensor_fail
+
+=== SUMMARY {'ok': 47, 'corrupt': 6, 'dup': 5, 'reorder': 1, 'gap': 1, 'sensor_fail': 1, 'stuck': 0, 'stuck_detected': 0, 'offline_buffered': 38} | confirmed_lost(>5s)={'dev-02': 0, 'dev-03': 0, 'dev-04': 0, 'dev-01': 0, 'dev-00': 0} ===
+
+[STATS] {'gen': 97, 'sent': 100, 'dropped': 1, 'dup': 5, 'corrupt': 5, 'sensorFail': 1, 'outages': 1, 'qFull': 0, 'heap': 265900} | expected_sent≈101 diff=-1
+[dev-01] seq=21 sensor_fail
+[dev-03] seq=14 sensor_fail
+
+=== SUMMARY {'ok': 61, 'corrupt': 6, 'dup': 5, 'reorder': 1, 'gap': 1, 'sensor_fail': 3, 'stuck': 0, 'stuck_detected': 0, 'offline_buffered': 38} | confirmed_lost(>5s)={'dev-02': 0, 'dev-03': 0, 'dev-04': 0, 'dev-01': 0, 'dev-00': 1} ===
+
+[STATS] {'gen': 114, 'sent': 118, 'dropped': 1, 'dup': 5, 'corrupt': 5, 'sensorFail': 3, 'outages': 1, 'qFull': 0, 'heap': 265900} | expected_sent≈118 diff=0
+[dev-00] seq=34 stuck
+[dev-00] seq=35 sensor_fail,stuck
+[CORRUPT/CRC] dev-04: '{"id":"dev-04"t"seq":18,"ts":73699,"temp":26.58,"hum":50.13,'
+[dev-00] seq=35 dup,sensor_fail,stuck
+[dev-00] seq=36 stuck
+
+=== SUMMARY {'ok': 72, 'corrupt': 7, 'dup': 6, 'reorder': 1, 'gap': 1, 'sensor_fail': 5, 'stuck': 4, 'stuck_detected': 0, 'offline_buffered': 38} | confirmed_lost(>5s)={'dev-02': 0, 'dev-03': 0, 'dev-04': 0, 'dev-01': 0, 'dev-00': 1} ===
+
+[dev-00] seq=37 stuck
+[dev-03] seq=17 gap(1)
+[dev-02] seq=26 sensor_fail
+[dev-00] seq=38 stuck
+[STATS] {'gen': 131, 'sent': 134, 'dropped': 2, 'dup': 6, 'corrupt': 6, 'sensorFail': 5, 'outages': 1, 'qFull': 0, 'heap': 265900} | expected_sent≈135 diff=-1
+[CORRUPT/CRC] dev-00: '{"id":"dev-00","seq":39,"ts":81697,"temp":19.0U,"hum":52.98,'
+[dev-00] seq=40 stuck_detected,stuck
+
+=== SUMMARY {'ok': 82, 'corrupt': 8, 'dup': 6, 'reorder': 1, 'gap': 2, 'sensor_fail': 6, 'stuck': 7, 'stuck_detected': 1, 'offline_buffered': 38} | confirmed_lost(>5s)={'dev-02': 0, 'dev-03': 1, 'dev-04': 0, 'dev-01': 0, 'dev-00': 1} ===
+
+[dev-00] seq=42 gap(1),stuck_detected,stuck
+[dev-02] seq=29 gap(1)
+[dev-00] seq=43 stuck_detected,stuck
+[STATS] {'gen': 147, 'sent': 149, 'dropped': 4, 'dup': 6, 'corrupt': 7, 'sensorFail': 5, 'outages': 1, 'qFull': 0, 'heap': 265900} | expected_sent≈149 diff=0
+[dev-00] seq=44 stuck_detected,stuck
+[dev-00] seq=45 stuck_detected,stuck
+[dev-00] seq=46 stuck_detected,stuck
+
+=== SUMMARY {'ok': 90, 'corrupt': 8, 'dup': 6, 'reorder': 1, 'gap': 4, 'sensor_fail': 6, 'stuck': 12, 'stuck_detected': 6, 'offline_buffered': 38} | confirmed_lost(>5s)={'dev-02': 1, 'dev-03': 1, 'dev-04': 0, 'dev-01': 0, 'dev-00': 2} ===
+
+[dev-01] seq=32 gap(1)
+[dev-00] seq=47 stuck_detected,stuck
+[dev-00] seq=48 stuck_detected,stuck
+[STATS] {'gen': 162, 'sent': 162, 'dropped': 6, 'dup': 6, 'corrupt': 7, 'sensorFail': 5, 'outages': 1, 'qFull': 0, 'heap': 265900} | expected_sent≈162 diff=0
+[dev-04] seq=25 gap(1)
+
+=== SUMMARY {'ok': 101, 'corrupt': 8, 'dup': 6, 'reorder': 1, 'gap': 6, 'sensor_fail': 6, 'stuck': 14, 'stuck_detected': 8, 'offline_buffered': 38} | confirmed_lost(>5s)={'dev-02': 1, 'dev-03': 1, 'dev-04': 0, 'dev-01': 1, 'dev-00': 2} ===
+
+[dev-02] seq=35 dup
+[CORRUPT/CRC] dev-01: '{"id":"dev-01","seq":36,"ts":109677,"te'
+[STATS] {'gen': 181, 'sent': 182, 'dropped': 6, 'dup': 7, 'corrupt': 8, 'sensorFail': 5, 'outages': 1, 'qFull': 0, 'heap': 265900} | expected_sent≈182 diff=0
+
+=== SUMMARY {'ok': 117, 'corrupt': 9, 'dup': 7, 'reorder': 1, 'gap': 6, 'sensor_fail': 6, 'stuck': 14, 'stuck_detected': 8, 'offline_buffered': 38} | confirmed_lost(>5s)={'dev-02': 1, 'dev-03': 1, 'dev-04': 1, 'dev-01': 1, 'dev-00': 2} ===
+
+[dev-00] seq=58 gap(1)
+[STATS] {'gen': 196, 'sent': 196, 'dropped': 6, 'dup': 7, 'corrupt': 8, 'sensorFail': 5, 'outages': 1, 'qFull': 0, 'heap': 265900} | expected_sent≈197 diff=-1
+[dev-00] seq=57 reorder
+[dev-01] seq=40 offline_buffered
+[dev-02] seq=40 offline_buffered
+[dev-00] seq=59 offline_buffered
+[dev-04] seq=30 offline_buffered
+[dev-03] seq=27 offline_buffered
+[dev-00] seq=60 offline_buffered
+
+=== SUMMARY {'ok': 125, 'corrupt': 9, 'dup': 7, 'reorder': 2, 'gap': 7, 'sensor_fail': 6, 'stuck': 14, 'stuck_detected': 8, 'offline_buffered': 44} | confirmed_lost(>5s)={'dev-02': 1, 'dev-03': 1, 'dev-04': 1, 'dev-01': 1, 'dev-00': 2} ===
+
+[dev-02] seq=42 gap(1)
+[dev-00] seq=62 dup
+[STATS] {'gen': 212, 'sent': 213, 'dropped': 7, 'dup': 8, 'corrupt': 8, 'sensorFail': 5, 'outages': 2, 'qFull': 0, 'heap': 265916} | expected_sent≈213 diff=0
+[CORRUPT/CRC] dev-01: '{"id":"dev-01","seq":!3,"ts":130677,"temp":24.64,"hum":37.75'
+[dev-01] seq=44 gap(1)
+
+=== SUMMARY {'ok': 137, 'corrupt': 10, 'dup': 8, 'reorder': 2, 'gap': 9, 'sensor_fail': 6, 'stuck': 14, 'stuck_detected': 8, 'offline_buffered': 44} | confirmed_lost(>5s)={'dev-02': 2, 'dev-03': 1, 'dev-04': 1, 'dev-01': 1, 'dev-00': 2} ===
+
+[dev-01] seq=45 stuck
+[dev-01] seq=45 dup,stuck
+[dev-01] seq=46 stuck
+[STATS] {'gen': 229, 'sent': 230, 'dropped': 8, 'dup': 9, 'corrupt': 9, 'sensorFail': 5, 'outages': 2, 'qFull': 0, 'heap': 265916} | expected_sent≈230 diff=0
+[dev-03] seq=31 dup
+[dev-01] seq=47 stuck
+[dev-02] seq=47 gap(1)
+[dev-01] seq=48 stuck_detected,stuck
+
+=== SUMMARY {'ok': 150, 'corrupt': 10, 'dup': 10, 'reorder': 2, 'gap': 10, 'sensor_fail': 6, 'stuck': 19, 'stuck_detected': 9, 'offline_buffered': 44} | confirmed_lost(>5s)={'dev-02': 2, 'dev-03': 1, 'dev-04': 1, 'dev-01': 2, 'dev-00': 2} ===
+
+[dev-01] seq=49 stuck_detected,stuck
+[STATS] {'gen': 245, 'sent': 246, 'dropped': 9, 'dup': 10, 'corrupt': 9, 'sensorFail': 5, 'outages': 2, 'qFull': 0, 'heap': 265916} | expected_sent≈246 diff=0
+[dev-01] seq=50 stuck_detected,stuck
+[dev-02] seq=50 gap(1)
+[dev-01] seq=51 stuck_detected,stuck
+[CORRUPT/CRC] dev-03: '{"id":"dev-03","seq":34,"ts":15467_,"temp":28.28,"hum":52.37'
+
+=== SUMMARY {'ok': 159, 'corrupt': 11, 'dup': 10, 'reorder': 2, 'gap': 11, 'sensor_fail': 6, 'stuck': 22, 'stuck_detected': 12, 'offline_buffered': 44} | confirmed_lost(>5s)={'dev-02': 3, 'dev-03': 1, 'dev-04': 1, 'dev-01': 2, 'dev-00': 2} ===
+
+[STATS] {'gen': 261, 'sent': 261, 'dropped': 9, 'dup': 10, 'corrupt': 10, 'sensorFail': 5, 'outages': 2, 'qFull': 0, 'heap': 265916} | expected_sent≈262 diff=-1
+[dev-01] seq=52 stuck_detected,stuck
+[dev-01] seq=54 gap(1),sensor_fail,stuck_detected,stuck
+
+=== SUMMARY {'ok': 172, 'corrupt': 11, 'dup': 10, 'reorder': 2, 'gap': 12, 'sensor_fail': 7, 'stuck': 24, 'stuck_detected': 14, 'offline_buffered': 44} | confirmed_lost(>5s)={'dev-02': 4, 'dev-03': 1, 'dev-04': 1, 'dev-01': 2, 'dev-00': 2} ===
+
+[dev-01] seq=55 stuck_detected,stuck
+[STATS] {'gen': 279, 'sent': 279, 'dropped': 10, 'dup': 10, 'corrupt': 10, 'sensorFail': 6, 'outages': 2, 'qFull': 0, 'heap': 265948} | expected_sent≈279 diff=0
+
+=== SUMMARY {'ok': 188, 'corrupt': 11, 'dup': 10, 'reorder': 2, 'gap': 12, 'sensor_fail': 7, 'stuck': 25, 'stuck_detected': 15, 'offline_buffered': 44} | confirmed_lost(>5s)={'dev-02': 4, 'dev-03': 1, 'dev-04': 1, 'dev-01': 3, 'dev-00': 2} ===
+
+[STATS] {'gen': 294, 'sent': 293, 'dropped': 11, 'dup': 10, 'corrupt': 10, 'sensorFail': 6, 'outages': 2, 'qFull': 0, 'heap': 265948} | expected_sent≈293 diff=0
+[dev-01] seq=60 gap(1),offline_buffered
+[dev-03] seq=40 offline_buffered
+[dev-00] seq=89 sensor_fail,offline_buffered
+[dev-04] seq=45 offline_buffered
+[dev-03] seq=40 dup,offline_buffered
+[dev-00] seq=90 offline_buffered
+[dev-01] seq=61 offline_buffered
+[dev-02] seq=61 gap(1),offline_buffered
+[dev-04] seq=46 offline_buffered
+
+=== SUMMARY {'ok': 194, 'corrupt': 11, 'dup': 11, 'reorder': 2, 'gap': 14, 'sensor_fail': 8, 'stuck': 25, 'stuck_detected': 15, 'offline_buffered': 53} | confirmed_lost(>5s)={'dev-02': 4, 'dev-03': 1, 'dev-04': 1, 'dev-01': 3, 'dev-00': 2} ===
+
+[dev-00] seq=91 offline_buffered
+[CORRUPT/CRC] dev-01: '{"Od":"dev-01","seq":62,"ts":187677,"temp":24.22,"hum":37.73'
+[dev-02] seq=62 dup
+[STATS] {'gen': 310, 'sent': 310, 'dropped': 12, 'dup': 12, 'corrupt': 11, 'sensorFail': 7, 'outages': 3, 'qFull': 0, 'heap': 265908} | expected_sent≈310 diff=0
+[dev-00] seq=96 gap(2)
+
+=== SUMMARY {'ok': 205, 'corrupt': 12, 'dup': 12, 'reorder': 2, 'gap': 15, 'sensor_fail': 8, 'stuck': 25, 'stuck_detected': 15, 'offline_buffered': 54} | confirmed_lost(>5s)={'dev-02': 5, 'dev-03': 1, 'dev-04': 1, 'dev-01': 4, 'dev-00': 2} ===
+
+[CORRUPT/CRC] dev-01: '{"id":"dev-'
+[dev-04] seq=49 stuck
+[dev-01] seq=66 gap(1)
+[STATS] {'gen': 328, 'sent': 325, 'dropped': 15, 'dup': 12, 'corrupt': 12, 'sensorFail': 7, 'outages': 3, 'qFull': 0, 'heap': 265908} | expected_sent≈325 diff=0
+[dev-00] seq=99 gap(1),offline_buffered
+[dev-04] seq=50 stuck,offline_buffered
+[CORRUPT/CRC] dev-01: '{"id":"dev-01","seq":67,"ts":202677,"temp":24.70,"hum":37.56'
+[dev-02] seq=67 offline_buffered
+[dev-00] seq=100 offline_buffered
+[dev-03] seq=45 offline_buffered
+[dev-01] seq=68 offline_buffered
+[dev-02] seq=68 offline_buffered
+[dev-00] seq=101 sensor_fail,offline_buffered
+[dev-04] seq=51 stuck,offline_buffered
+
+=== SUMMARY {'ok': 209, 'corrupt': 14, 'dup': 12, 'reorder': 2, 'gap': 17, 'sensor_fail': 9, 'stuck': 28, 'stuck_detected': 15, 'offline_buffered': 63} | confirmed_lost(>5s)={'dev-02': 5, 'dev-03': 1, 'dev-04': 1, 'dev-01': 5, 'dev-00': 4} ===
+
+[dev-04] seq=52 stuck
+[STATS] {'gen': 344, 'sent': 340, 'dropped': 15, 'dup': 12, 'corrupt': 13, 'sensorFail': 8, 'outages': 4, 'qFull': 0, 'heap': 265908} | expected_sent≈341 diff=-1
+[dev-04] seq=53 stuck_detected,stuck
+
+=== SUMMARY {'ok': 221, 'corrupt': 14, 'dup': 12, 'reorder': 2, 'gap': 17, 'sensor_fail': 9, 'stuck': 30, 'stuck_detected': 16, 'offline_buffered': 63} | confirmed_lost(>5s)={'dev-02': 5, 'dev-03': 1, 'dev-04': 1, 'dev-01': 5, 'dev-00': 5} ===
+
+[CORRUPT/CRC] dev-02: '{"id"u"dev-02","seq":71,"ts":214678,"temp":27.86,"hum":51.19'
+[dev-04] seq=54 stuck_detected,stuck
+[STATS] {'gen': 359, 'sent': 356, 'dropped': 15, 'dup': 12, 'corrupt': 14, 'sensorFail': 8, 'outages': 4, 'qFull': 0, 'heap': 265908} | expected_sent≈356 diff=0
+[dev-04] seq=55 stuck_detected,stuck
+[dev-00] seq=111 gap(1)
+[dev-04] seq=56 stuck_detected,stuck
+
+=== SUMMARY {'ok': 230, 'corrupt': 15, 'dup': 12, 'reorder': 2, 'gap': 18, 'sensor_fail': 9, 'stuck': 33, 'stuck_detected': 19, 'offline_buffered': 63} | confirmed_lost(>5s)={'dev-02': 5, 'dev-03': 1, 'dev-04': 1, 'dev-01': 5, 'dev-00': 5} ===
+
+[dev-01] seq=74 gap(1)
+[dev-01] seq=74 dup
+[dev-04] seq=57 stuck_detected,stuck
+[STATS] {'gen': 377, 'sent': 373, 'dropped': 17, 'dup': 13, 'corrupt': 14, 'sensorFail': 8, 'outages': 4, 'qFull': 0, 'heap': 265908} | expected_sent≈373 diff=0
+[dev-04] seq=58 stuck_detected,stuck
+
+=== SUMMARY {'ok': 246, 'corrupt': 15, 'dup': 13, 'reorder': 2, 'gap': 19, 'sensor_fail': 9, 'stuck': 35, 'stuck_detected': 21, 'offline_buffered': 63} | confirmed_lost(>5s)={'dev-02': 5, 'dev-03': 1, 'dev-04': 1, 'dev-01': 6, 'dev-00': 6} ===
+
+[dev-04] seq=59 stuck_detected,stuck
+[dev-00] seq=118 gap(1)
+[STATS] {'gen': 392, 'sent': 387, 'dropped': 18, 'dup': 13, 'corrupt': 14, 'sensorFail': 8, 'outages': 4, 'qFull': 0, 'heap': 265908} | expected_sent≈387 diff=0
+[dev-04] seq=60 stuck_detected,stuck
+[dev-04] seq=61 stuck_detected,stuck
+
+=== SUMMARY {'ok': 257, 'corrupt': 15, 'dup': 13, 'reorder': 2, 'gap': 20, 'sensor_fail': 9, 'stuck': 38, 'stuck_detected': 24, 'offline_buffered': 63} | confirmed_lost(>5s)={'dev-02': 5, 'dev-03': 1, 'dev-04': 1, 'dev-01': 6, 'dev-00': 7} ===
+
+[dev-04] seq=62 stuck_detected,stuck
+[STATS] {'gen': 409, 'sent': 404, 'dropped': 18, 'dup': 13, 'corrupt': 14, 'sensorFail': 8, 'outages': 4, 'qFull': 0, 'heap': 265908} | expected_sent≈404 diff=0
+[dev-04] seq=63 stuck_detected,stuck
+
+=== SUMMARY {'ok': 270, 'corrupt': 15, 'dup': 13, 'reorder': 2, 'gap': 20, 'sensor_fail': 9, 'stuck': 40, 'stuck_detected': 26, 'offline_buffered': 63} | confirmed_lost(>5s)={'dev-02': 5, 'dev-03': 1, 'dev-04': 1, 'dev-01': 6, 'dev-00': 7} ===
+
+[dev-01] seq=85 stuck
+[dev-01] seq=86 stuck
+[STATS] {'gen': 426, 'sent': 419, 'dropped': 19, 'dup': 13, 'corrupt': 14, 'sensorFail': 8, 'outages': 4, 'qFull': 0, 'heap': 265908} | expected_sent≈420 diff=-1
+[dev-00] seq=129 offline_buffered
+[dev-04] seq=65 gap(1),stuck_detected,stuck,offline_buffered
+[dev-01] seq=87 stuck,offline_buffered
+[dev-02] seq=87 offline_buffered
+[dev-03] seq=58 offline_buffered
+[dev-00] seq=130 offline_buffered
+[dev-01] seq=88 stuck
+[CORRUPT/CRC] dev-04: '{"id":"dev-04","seq":66,"ts":265702,"temp":26.15,"hum":52.14'
+
+=== SUMMARY {'ok': 277, 'corrupt': 16, 'dup': 13, 'reorder': 2, 'gap': 21, 'sensor_fail': 9, 'stuck': 45, 'stuck_detected': 27, 'offline_buffered': 69} | confirmed_lost(>5s)={'dev-02': 5, 'dev-03': 1, 'dev-04': 1, 'dev-01': 6, 'dev-00': 7} ===
+
+[dev-01] seq=89 stuck_detected,stuck
+[dev-04] seq=67 stuck_detected,stuck
+[STATS] {'gen': 442, 'sent': 435, 'dropped': 19, 'dup': 13, 'corrupt': 15, 'sensorFail': 8, 'outages': 5, 'qFull': 0, 'heap': 265908} | expected_sent≈436 diff=-1
+[dev-01] seq=90 stuck_detected,stuck
+[CORRUPT/CRC] dev-02: '{"id":"dev-02","seq":90,"ts":271678,"temp":29.37,"hum":51.28'
+[dev-00] seq=134 gap(1)
+[dev-00] seq=133 reorder
+[dev-01] seq=91 stuck_detected,stuck
+[dev-00] seq=136 sensor_fail
+
+=== SUMMARY {'ok': 285, 'corrupt': 17, 'dup': 13, 'reorder': 3, 'gap': 22, 'sensor_fail': 10, 'stuck': 49, 'stuck_detected': 31, 'offline_buffered': 69} | confirmed_lost(>5s)={'dev-02': 5, 'dev-03': 1, 'dev-04': 2, 'dev-01': 6, 'dev-00': 7} ===
+
+[dev-01] seq=92 stuck_detected,stuck
+[STATS] {'gen': 457, 'sent': 451, 'dropped': 19, 'dup': 13, 'corrupt': 16, 'sensorFail': 9, 'outages': 5, 'qFull': 0, 'heap': 265908} | expected_sent≈451 diff=0
+[dev-01] seq=93 stuck_detected,stuck
+[CORRUPT/CRC] dev-00: '{"id":"dev-00","seq":139,"ts":281698,"temp":19.79,"hum":49.3'
+[dev-02] seq=94 gap(1)
+[CORRUPT/CRC] dev-01: '{"id":"dev-01","seq":94,"ts":283677,"temp":25.31,"hum":36.52'
+
+=== SUMMARY {'ok': 295, 'corrupt': 19, 'dup': 13, 'reorder': 3, 'gap': 23, 'sensor_fail': 10, 'stuck': 51, 'stuck_detected': 33, 'offline_buffered': 69} | confirmed_lost(>5s)={'dev-02': 5, 'dev-03': 1, 'dev-04': 2, 'dev-01': 6, 'dev-00': 7} ===
+
+[dev-01] seq=95 stuck_detected,stuck
+[dev-01] seq=96 stuck_detected,stuck
+[dev-02] seq=96 gap(1)
+[STATS] {'gen': 476, 'sent': 467, 'dropped': 21, 'dup': 13, 'corrupt': 18, 'sensorFail': 9, 'outages': 5, 'qFull': 0, 'heap': 265908} | expected_sent≈468 diff=-1
+[dev-00] seq=143 stuck
+[dev-00] seq=144 stuck
+[dev-00] seq=145 stuck
+
+=== SUMMARY {'ok': 302, 'corrupt': 19, 'dup': 13, 'reorder': 3, 'gap': 24, 'sensor_fail': 10, 'stuck': 56, 'stuck_detected': 35, 'offline_buffered': 69} | confirmed_lost(>5s)={'dev-02': 6, 'dev-03': 1, 'dev-04': 2, 'dev-01': 6, 'dev-00': 7} ===
+
+[LOG] saved: /home/lishunbin/Arduino/115-1-embedded-project-001/115-1-embedded-project-002/esp32_fault_sim_miat/logs/console_20261229_153552.log
+[LOG] saved: /home/lishunbin/Arduino/115-1-embedded-project-001/115-1-embedded-project-002/esp32_fault_sim_miat/logs/events_20261229_153552.jsonl
+[LOG] saved: /home/lishunbin/Arduino/115-1-embedded-project-001/115-1-embedded-project-002/esp32_fault_sim_miat/logs/summary_20261229_153552.csv
