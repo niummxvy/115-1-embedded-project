@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 附錄 X-1：IDEF0 功能架構（MIAT 第一階段）
+     本檔為自訂的結構化 XML，用來記錄模型內容，並不是特定繪圖工具的匯入格式 -->
+<idef0 project="ESP32 多設備 IoT 數據與網路故障模擬器" methodology="MIAT">
+
+  <!-- ===== A-0 情境圖 ===== -->
+  <diagram id="A-0" title="系統情境圖">
+    <activity id="A0" name="模擬並分析多設備 IoT 故障">
+      <input>虛擬設備參數</input>
+      <input>控制訊息(sim/control)</input>
+      <control>故障參數(FaultCfg)</control>
+      <control>Wi-Fi/MQTT 設定</control>
+      <output>遙測封包(sim/devices/+/telemetry)</output>
+      <output>統計資訊(sim/stats)</output>
+      <output>故障分析結果</output>
+      <mechanism>ESP32-S3</mechanism>
+      <mechanism>D-Link DIR-612</mechanism>
+      <mechanism>Mosquitto Broker</mechanism>
+      <mechanism>Ubuntu 22.04 + Python</mechanism>
+    </activity>
+  </diagram>
+
+  <!-- ===== A0 第一層分解 ===== -->
+  <diagram id="A0" parent="A0" title="系統功能分解">
+    <activity id="A1" name="產生感測數據">
+      <input>虛擬設備參數</input>
+      <control>取樣週期(intervalMs)</control>
+      <control>卡死機率(stuckEnter/stuckExit)</control>
+      <output>原始感測值</output>
+      <mechanism>ESP32-S3</mechanism>
+    </activity>
+    <activity id="A2" name="注入資料故障" decomposed="true">
+      <input>原始感測值</input>
+      <control>故障參數(sensorFailRate, corruptRate)</control>
+      <output>帶 CRC 的封包</output>
+      <mechanism>ArduinoJson</mechanism>
+      <mechanism>CRC32(rom/crc.h)</mechanism>
+    </activity>
+    <activity id="A3" name="排程延遲發送">
+      <input>帶 CRC 的封包</input>
+      <control>故障參數(dropRate, dupRate, maxDelayMs)</control>
+      <control>連線狀態</control>
+      <output>遙測封包</output>
+      <mechanism>延遲佇列(QUEUE_SIZE=24)</mechanism>
+      <mechanism>PubSubClient</mechanism>
+    </activity>
+    <activity id="A4" name="管理網路連線">
+      <input>斷網觸發(forceOutage)</input>
+      <control>Wi-Fi/MQTT 設定</control>
+      <control>故障參數(outageRate, outageMs)</control>
+      <output>連線狀態</output>
+      <mechanism>ESP32 Wi-Fi</mechanism>
+      <mechanism>D-Link DIR-612</mechanism>
+    </activity>
+    <activity id="A5" name="處理控制與統計">
+      <input>控制訊息(sim/control)</input>
+      <input>統計計數</input>
+      <control>統計週期(10 s)</control>
+      <output>故障參數(FaultCfg)</output>
+      <output>統計資訊</output>
+      <output>斷網觸發(forceOutage)</output>
+      <mechanism>PubSubClient</mechanism>
+      <mechanism>Mosquitto retained 訊息</mechanism>
+    </activity>
+    <activity id="A6" name="分析故障" decomposed="true">
+      <input>遙測封包</input>
+      <input>統計資訊</input>
+      <control>CRC 規則</control>
+      <control>判斷門檻(STUCK_N=5, 遺失確認=5 s)</control>
+      <output>故障分析結果</output>
+      <mechanism>Mosquitto Broker</mechanism>
+      <mechanism>Python paho-mqtt</mechanism>
+    </activity>
+
+    <arrows>
+      <arrow name="原始感測值"     type="input"   from="A1" to="A2"/>
+      <arrow name="帶 CRC 的封包"  type="input"   from="A2" to="A3"/>
+      <arrow name="遙測封包"       type="input"   from="A3" to="A6"/>
+      <arrow name="連線狀態"       type="control" from="A4" to="A3"/>
+      <arrow name="故障參數"       type="control" from="A5" to="A1 A2 A3 A4"/>
+      <arrow name="斷網觸發"       type="input"   from="A5" to="A4"/>
+      <arrow name="統計計數"       type="input"   from="A1 A2 A3 A4" to="A5"/>
+      <arrow name="統計資訊"       type="input"   from="A5" to="A6"/>
+      <arrow name="故障分析結果"   type="output"  from="A6" to="boundary"/>
+    </arrows>
+  </diagram>
+
+  <!-- ===== A2 第二層分解 ===== -->
+  <diagram id="A2" parent="A2" title="注入資料故障">
+    <activity id="A21" name="注入感測器異常">
+      <input>原始感測值</input>
+      <control>sensorFailRate</control>
+      <output>感測值(-999/null/1e6 或正常值)</output>
+    </activity>
+    <activity id="A22" name="序列化並計算 CRC">
+      <input>感測值</input>
+      <output>JSON*CRC32</output>
+      <mechanism>ArduinoJson</mechanism>
+      <mechanism>crc32_le</mechanism>
+    </activity>
+    <activity id="A23" name="注入封包損毀">
+      <input>JSON*CRC32</input>
+      <control>corruptRate</control>
+      <output>帶 CRC 的封包(位元翻轉/截斷)</output>
+    </activity>
+    <arrows>
+      <arrow name="感測值"      type="input" from="A21" to="A22"/>
+      <arrow name="JSON*CRC32" type="input" from="A22" to="A23"/>
+    </arrows>
+  </diagram>
+
+  <!-- ===== A6 第二層分解 ===== -->
+  <diagram id="A6" parent="A6" title="分析故障">
+    <activity id="A61" name="驗證 CRC">
+      <input>遙測封包</input>
+      <control>CRC 規則</control>
+      <output>有效封包</output>
+      <output>損毀紀錄</output>
+    </activity>
+    <activity id="A62" name="驗證設備 ID">
+      <input>有效封包</input>
+      <control>topic 與 payload 的 id 必須一致</control>
+      <output>已驗證封包</output>
+    </activity>
+    <activity id="A63" name="分析序號">
+      <input>已驗證封包</input>
+      <output>dup/reorder/gap 標記</output>
+    </activity>
+    <activity id="A64" name="分析感測值">
+      <input>已驗證封包</input>
+      <control>有效範圍 -10~50°C</control>
+      <control>STUCK_N=5</control>
+      <output>sensor_fail/stuck_detected 標記</output>
+    </activity>
+    <activity id="A65" name="彙整統計">
+      <input>各類標記</input>
+      <input>損毀紀錄</input>
+      <input>統計資訊</input>
+      <output>故障分析結果</output>
+    </activity>
+    <arrows>
+      <arrow name="有效封包"   type="input" from="A61" to="A62"/>
+      <arrow name="已驗證封包" type="input" from="A62" to="A63 A64"/>
+      <arrow name="各類標記"   type="input" from="A63 A64" to="A65"/>
+      <arrow name="損毀紀錄"   type="input" from="A61" to="A65"/>
+    </arrows>
+  </diagram>
+</idef0>

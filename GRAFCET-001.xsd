@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 附錄 X-2：GRAFCET 離散事件模型（MIAT 第二階段）
+     transition 的表示規則：
+       from 有多個步驟 = Convergence AND；to 有多個步驟 = Divergence AND
+       同一步驟有多個 transition = Divergence OR；多個 transition 指向同一步驟 = Convergence OR -->
+<grafcets project="ESP32 多設備 IoT 數據與網路故障模擬器" methodology="MIAT">
+
+  <!-- ===== G0：系統主控 ===== -->
+  <grafcet id="G0" module="A0" name="系統主控">
+    <step id="X0" initial="true"><action>A0: 初始化 Serial、虛擬設備、Wi-Fi、MQTT</action></step>
+    <step id="X1"><action>A1: 啟動 G1 網路連線</action></step>
+    <step id="X2"><action>A2: 啟動 G2/G3 設備排程</action></step>
+    <step id="X3"><action>A3: 啟動 G4 佇列發送</action></step>
+    <step id="X4"><action>A4: 啟動 G5 控制與統計</action></step>
+    <transition id="R0" from="X0" to="X1 X2 X3 X4" condition="setup() 完成" structure="Divergence AND"/>
+  </grafcet>
+
+  <!-- ===== G1：管理網路連線（A4）===== -->
+  <grafcet id="G1" module="A4" name="管理網路連線">
+    <step id="X10" initial="true"><action>WiFi.begin(SSID, PASS)</action></step>
+    <step id="X11"><action>mqtt.connect(); mqtt.subscribe(sim/control)</action></step>
+    <step id="X12"><action>上線：mqtt.loop()</action></step>
+    <step id="X13"><action>斷網：mqtt.disconnect(); WiFi.disconnect(); outages++</action></step>
+    <transition id="R10" from="X10" to="X11" condition="WiFi.status()==WL_CONNECTED"/>
+    <transition id="R11" from="X10" to="X10" condition="逾時 10 s（重試）"/>
+    <transition id="R12" from="X11" to="X12" condition="mqtt.connected()"/>
+    <transition id="R13" from="X11" to="X10" condition="連線失敗(state=-2 等)"/>
+    <transition id="R14" from="X12" to="X13" condition="chance(outageRate) OR forceOutage"/>
+    <transition id="R15" from="X12" to="X10" condition="NOT mqtt.connected()（意外斷線）"/>
+    <transition id="R16" from="X13" to="X10" condition="經過 outageMs"/>
+  </grafcet>
+
+  <!-- ===== G2：設備排程與故障注入（A1+A2+A3，每台虛擬設備各一份）===== -->
+  <grafcet id="G2" module="A1 A2 A3" name="設備排程與故障注入" instances="dev-00..dev-04">
+    <step id="X20" initial="true"><action>等待取樣週期</action></step>
+    <step id="X21"><action>更新感測值（隨機遊走；卡死時不更新）</action></step>
+    <step id="X22"><action>注入感測器異常：temp = -999 / null / 1e6；sensorFail++</action></step>
+    <step id="X23"><action>序列化 JSON；計算 CRC32；附加 *CRC</action></step>
+    <step id="X24"><action>注入封包損毀：位元翻轉或截斷；corrupt++</action></step>
+    <step id="X25"><action>gen++；判斷是否丟包</action></step>
+    <step id="X26"><action>丟棄封包：dropped++</action></step>
+    <step id="X27"><action>enqueue(封包, random(0, maxDelayMs))</action></step>
+    <step id="X28"><action>重複排入：enqueue(封包, random 延遲)；dup++</action></step>
+    <transition id="R20" from="X20" to="X21" condition="now - lastSent ≥ intervalMs"/>
+    <transition id="R21" from="X21" to="X22" condition="chance(sensorFailRate)"/>
+    <transition id="R22" from="X21" to="X23" condition="NOT chance(sensorFailRate)"/>
+    <transition id="R23" from="X22" to="X23" condition="1"/>
+    <transition id="R24" from="X23" to="X24" condition="chance(corruptRate)"/>
+    <transition id="R25" from="X23" to="X25" condition="NOT chance(corruptRate)"/>
+    <transition id="R26" from="X24" to="X25" condition="1"/>
+    <transition id="R27" from="X25" to="X26" condition="chance(dropRate)"/>
+    <transition id="R28" from="X25" to="X27" condition="NOT chance(dropRate)"/>
+    <transition id="R29" from="X27" to="X28" condition="chance(dupRate)"/>
+    <transition id="R2A" from="X27" to="X20" condition="NOT chance(dupRate)"/>
+    <transition id="R2B" from="X26" to="X20" condition="1"/>
+    <transition id="R2C" from="X28" to="X20" condition="1"/>
+  </grafcet>
+
+  <!-- ===== G3：感測器狀態（A1）===== -->
+  <grafcet id="G3" module="A1" name="感測器卡死狀態" instances="dev-00..dev-04">
+    <step id="X30" initial="true"><action>正常：stuck = false</action></step>
+    <step id="X31"><action>卡死：stuck = true（數值凍結）</action></step>
+    <transition id="R30" from="X30" to="X31" condition="每次取樣時 chance(stuckEnter)"/>
+    <transition id="R31" from="X31" to="X30" condition="每次取樣時 chance(stuckExit)"/>
+  </grafcet>
+
+  <!-- ===== G4：佇列發送（A3）===== -->
+  <grafcet id="G4" module="A3" name="延遲佇列發送">
+    <step id="X40" initial="true"><action>等待（斷網時封包保留在佇列中）</action></step>
+    <step id="X41"><action>mqtt.publish(到期封包)；sent++；釋放該格</action></step>
+    <transition id="R40" from="X40" to="X41" condition="mqtt.connected() AND 存在 now ≥ due 的封包"/>
+    <transition id="R41" from="X41" to="X40" condition="1"/>
+  </grafcet>
+
+  <!-- ===== G5：控制與統計（A5）===== -->
+  <grafcet id="G5" module="A5" name="控制與統計">
+    <step id="X50" initial="true"><action>等待統計週期</action></step>
+    <step id="X51"><action>publish(sim/stats, {gen, sent, dropped, dup, corrupt, sensorFail, outages, qFull, heap})</action></step>
+    <step id="X52" initial="true"><action>等待控制訊息</action></step>
+    <step id="X53"><action>更新 FaultCfg；若 forceOutage 則設定斷網觸發（G1 的 R14）</action></step>
+    <transition id="R50" from="X50" to="X51" condition="mqtt.connected() AND 經過 10 s"/>
+    <transition id="R51" from="X51" to="X50" condition="1"/>
+    <transition id="R52" from="X52" to="X53" condition="收到 sim/control 訊息（含 retained）"/>
+    <transition id="R53" from="X53" to="X52" condition="1"/>
+  </grafcet>
+
+  <!-- ===== G6：故障分析（A6，Ubuntu analyzer.py）===== -->
+  <grafcet id="G6" module="A6" name="故障分析">
+    <step id="X60" initial="true"><action>等待 MQTT 訊息</action></step>
+    <step id="X61"><action>A65：比對 sent 和 gen - dropped + dup - qFull</action></step>
+    <step id="X62"><action>A61：rpartition('*')；比對 zlib.crc32</action></step>
+    <step id="X63"><action>標記 corrupt；從損毀內容救回 seq（不算遺失）</action></step>
+    <step id="X64"><action>A62：比對 topic 和 payload 的 id</action></step>
+    <step id="X65"><action>A63：序號分析</action></step>
+    <step id="X66"><action>標記 dup</action></step>
+    <step id="X67"><action>標記 reorder；從 missing 中移除</action></step>
+    <step id="X68"><action>標記 gap；記錄 missing 序號</action></step>
+    <step id="X69"><action>A64：sensor_fail / stuck_detected / offline_buffered 判斷，輸出標記</action></step>
+    <transition id="R60" from="X60" to="X61" condition="topic == sim/stats"/>
+    <transition id="R61" from="X60" to="X62" condition="topic == sim/devices/+/telemetry"/>
+    <transition id="R62" from="X62" to="X63" condition="CRC 不符"/>
+    <transition id="R63" from="X62" to="X64" condition="CRC 正確"/>
+    <transition id="R64" from="X64" to="X63" condition="id 不一致"/>
+    <transition id="R65" from="X64" to="X65" condition="id 一致"/>
+    <transition id="R66" from="X65" to="X66" condition="seq ∈ seen"/>
+    <transition id="R67" from="X65" to="X67" condition="seq &lt; max_seq"/>
+    <transition id="R68" from="X65" to="X68" condition="seq &gt; max_seq + 1"/>
+    <transition id="R69" from="X65" to="X69" condition="seq == max_seq + 1"/>
+    <transition id="R6A" from="X66" to="X69" condition="1"/>
+    <transition id="R6B" from="X67" to="X69" condition="1"/>
+    <transition id="R6C" from="X68" to="X69" condition="1"/>
+    <transition id="R6D" from="X61" to="X60" condition="1"/>
+    <transition id="R6E" from="X63" to="X60" condition="1"/>
+    <transition id="R6F" from="X69" to="X60" condition="1"/>
+  </grafcet>
+</grafcets>

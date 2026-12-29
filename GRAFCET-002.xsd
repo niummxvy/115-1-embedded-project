@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 附錄 X-2a：grafcet.xsd — GRAFCET 離散事件模型綱要（MIAT 第二階段）
+     規則：GRAFCET 由步驟(step)、轉移條件(transition)、有向連結(from/to)組成；
+           每個 GRAFCET 至少有一個初始步驟、一個步驟和一個轉移條件；
+           from 有多個步驟 = Convergence AND，to 有多個步驟 = Divergence AND -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+  <!-- ===== 簡單型別 ===== -->
+  <xs:simpleType name="GrafcetIdType">         <!-- G0 ~ G6 -->
+    <xs:restriction base="xs:string">
+      <xs:pattern value="G[0-9]+"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="StepIdType">            <!-- X0, X10, X69 ... -->
+    <xs:restriction base="xs:string">
+      <xs:pattern value="X[0-9]+"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TransitionIdType">      <!-- R0, R10, R2A, R6F ...（十六進位尾碼） -->
+    <xs:restriction base="xs:string">
+      <xs:pattern value="R[0-9A-F]+"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="StepListType">          <!-- 例如 "X1 X2 X3 X4" -->
+    <xs:restriction>
+      <xs:simpleType><xs:list itemType="StepIdType"/></xs:simpleType>
+      <xs:minLength value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ModuleListType">        <!-- 對應的 IDEF0 功能方塊，例如 "A1 A2 A3" -->
+    <xs:restriction>
+      <xs:simpleType>
+        <xs:list>
+          <xs:simpleType>
+            <xs:restriction base="xs:string"><xs:pattern value="A[0-9]+"/></xs:restriction>
+          </xs:simpleType>
+        </xs:list>
+      </xs:simpleType>
+      <xs:minLength value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="StructureType">         <!-- GRAFCET 建構單元（論文圖 5） -->
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Primitive"/>
+      <xs:enumeration value="Convergence AND"/>
+      <xs:enumeration value="Divergence AND"/>
+      <xs:enumeration value="Convergence OR"/>
+      <xs:enumeration value="Divergence OR"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ReceptivityType">       <!-- 接受條件 Ri ∈ {0,1}：邏輯運算式，"1" 表示恆成立 -->
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- ===== 複合型別 ===== -->
+  <xs:complexType name="StepType">
+    <xs:sequence>
+      <xs:element name="action" type="xs:string" minOccurs="1" maxOccurs="unbounded"/>  <!-- 致動方塊 Ai -->
+    </xs:sequence>
+    <xs:attribute name="id"      type="StepIdType" use="required"/>
+    <xs:attribute name="initial" type="xs:boolean" default="false"/>
+  </xs:complexType>
+
+  <xs:complexType name="TransitionType">
+    <xs:attribute name="id"        type="TransitionIdType" use="required"/>
+    <xs:attribute name="from"      type="StepListType"     use="required"/>
+    <xs:attribute name="to"        type="StepListType"     use="required"/>
+    <xs:attribute name="condition" type="ReceptivityType"  use="required"/>
+    <xs:attribute name="structure" type="StructureType"    default="Primitive"/>
+  </xs:complexType>
+
+  <xs:complexType name="GrafcetType">
+    <xs:sequence>
+      <xs:element name="step"       type="StepType"       minOccurs="1" maxOccurs="unbounded"/>
+      <xs:element name="transition" type="TransitionType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="id"        type="GrafcetIdType"  use="required"/>
+    <xs:attribute name="module"    type="ModuleListType" use="required"/>  <!-- 連回 IDEF0 -->
+    <xs:attribute name="name"      type="xs:string"      use="required"/>
+    <xs:attribute name="instances" type="xs:string"      use="optional"/>  <!-- 例如 dev-00..dev-04 -->
+  </xs:complexType>
+
+  <!-- ===== 根元素 ===== -->
+  <xs:element name="grafcets">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="grafcet" type="GrafcetType" minOccurs="1" maxOccurs="unbounded">
+          <!-- 同一個 GRAFCET 內，步驟和轉移條件的 ID 不可重複 -->
+          <xs:unique name="uniqueStepInGrafcet">
+            <xs:selector xpath="step"/>
+            <xs:field xpath="@id"/>
+          </xs:unique>
+          <xs:unique name="uniqueTransitionInGrafcet">
+            <xs:selector xpath="transition"/>
+            <xs:field xpath="@id"/>
+          </xs:unique>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="project"     type="xs:string" use="required"/>
+      <xs:attribute name="methodology" type="xs:string" fixed="MIAT"/>
+    </xs:complexType>
+
+    <!-- GRAFCET ID 與步驟 ID 在整份模型中唯一（G1~G6 透過 X/R 編號區分模組） -->
+    <xs:unique name="uniqueGrafcetId">
+      <xs:selector xpath="grafcet"/>
+      <xs:field xpath="@id"/>
+    </xs:unique>
+    <xs:unique name="uniqueStepGlobal">
+      <xs:selector xpath="grafcet/step"/>
+      <xs:field xpath="@id"/>
+    </xs:unique>
+  </xs:element>
+</xs:schema>
+<!-- 限制：XSD 1.0 無法檢查「from/to 清單裡的每個步驟都存在」以及「至少有一個 initial=true」，
+     這兩項請用下方的 Python 檢查程式補上（或改用 XSD 1.1 的 xs:assert）。 -->
